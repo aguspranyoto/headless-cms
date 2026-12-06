@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreateProject } from '@/hooks/useProjects';
 import { useQuery } from '@tanstack/react-query';
-import { usersApi, categoriesApi } from '@/lib/api';
+import { usersApi, categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { RichEditor } from '@/components/RichEditor';
 import { MediaManager } from '@/components/MediaManager';
 import { toast } from 'sonner';
@@ -58,8 +58,8 @@ export default function NewProjectPage() {
       });
       toast.success('Project created!');
       router.push('/admin/projects');
-    } catch {
-      toast.error('Failed to create project');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create project'));
     }
   };
 

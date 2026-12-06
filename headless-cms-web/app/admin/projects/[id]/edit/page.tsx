@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUpdateProject, useDeleteProject } from '@/hooks/useProjects';
 import { useQuery } from '@tanstack/react-query';
-import { projectsApi, usersApi, categoriesApi } from '@/lib/api';
+import { projectsApi, usersApi, categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { RichEditor } from '@/components/RichEditor';
 import { MediaManager } from '@/components/MediaManager';
 import { toast } from 'sonner';
@@ -77,8 +77,8 @@ export default function EditProjectPage() {
       });
       toast.success('Project updated!');
       router.push('/admin/projects');
-    } catch {
-      toast.error('Failed to update project');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to update project'));
     }
   };
 
@@ -88,8 +88,8 @@ export default function EditProjectPage() {
         await deleteProject.mutateAsync(id);
         toast.success('Project deleted');
         router.push('/admin/projects');
-      } catch {
-        toast.error('Failed to delete project');
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Failed to delete project'));
       }
     }
   };

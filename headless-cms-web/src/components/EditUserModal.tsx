@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { usersApi } from '@/lib/api';
+import { usersApi, getApiErrorMessage } from '@/lib/api';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -34,8 +34,8 @@ export function EditUserModal({ user, isOpen, onClose }: EditUserModalProps) {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       onClose();
     },
-    onError: () => {
-      toast.error('Failed to update user');
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, 'Failed to update user'));
     },
   });
 

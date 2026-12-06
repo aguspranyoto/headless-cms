@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreateService } from '@/hooks/useServices';
 import { useQuery } from '@tanstack/react-query';
-import { usersApi } from '@/lib/api';
+import { usersApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,8 +40,8 @@ export default function NewServicePage() {
       });
       toast.success('Service created!');
       router.push('/admin/services');
-    } catch {
-      toast.error('Failed to create Service');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create Service'));
     }
   };
 

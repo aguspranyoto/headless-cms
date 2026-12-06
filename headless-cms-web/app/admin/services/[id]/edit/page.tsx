@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUpdateService, useDeleteService } from '@/hooks/useServices';
 import { useQuery } from '@tanstack/react-query';
-import { servicesApi, usersApi } from '@/lib/api';
+import { servicesApi, usersApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -54,8 +54,8 @@ export default function EditServicePage() {
       });
       toast.success('Service updated!');
       router.push('/admin/services');
-    } catch {
-      toast.error('Failed to update service');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to update service'));
     }
   };
 
@@ -65,8 +65,8 @@ export default function EditServicePage() {
         await deleteService.mutateAsync(id);
         toast.success('Service deleted');
         router.push('/admin/services');
-      } catch {
-        toast.error('Failed to delete service');
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Failed to delete service'));
       }
     }
   };

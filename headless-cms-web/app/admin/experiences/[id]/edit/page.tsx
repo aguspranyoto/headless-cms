@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUpdateExperience, useDeleteExperience } from '@/hooks/useExperiences';
 import { useQuery } from '@tanstack/react-query';
-import { experiencesApi } from '@/lib/api';
+import { experiencesApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -58,8 +58,8 @@ export default function EditExperiencePage() {
       });
       toast.success('Experience updated!');
       router.push('/admin/experiences');
-    } catch {
-      toast.error('Failed to update experience');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to update experience'));
     }
   };
 
@@ -69,8 +69,8 @@ export default function EditExperiencePage() {
         await deleteExperience.mutateAsync(id);
         toast.success('Experience deleted');
         router.push('/admin/experiences');
-      } catch {
-        toast.error('Failed to delete experience');
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Failed to delete experience'));
       }
     }
   };

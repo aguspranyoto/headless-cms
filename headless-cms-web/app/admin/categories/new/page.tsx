@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreateCategory } from '@/hooks/useCategories';
 import { useQuery } from '@tanstack/react-query';
-import { categoriesApi } from '@/lib/api';
+import { categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,8 +38,8 @@ export default function NewCategoryPage() {
       });
       toast.success('Category created!');
       router.push('/admin/categories');
-    } catch {
-      toast.error('Failed to create category');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create category'));
     }
   };
 

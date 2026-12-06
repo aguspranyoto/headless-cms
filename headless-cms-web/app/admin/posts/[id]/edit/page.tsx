@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUpdatePost, useDeletePost } from '@/hooks/usePosts';
 import { useQuery } from '@tanstack/react-query';
-import { postsApi, usersApi, categoriesApi } from '@/lib/api';
+import { postsApi, usersApi, categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { RichEditor } from '@/components/RichEditor';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -63,8 +63,8 @@ export default function EditPostPage() {
       });
       toast.success('Post updated!');
       router.push('/admin/posts');
-    } catch {
-      toast.error('Failed to update post');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to update post'));
     }
   };
 
@@ -74,8 +74,8 @@ export default function EditPostPage() {
         await deletePost.mutateAsync(id);
         toast.success('Post deleted');
         router.push('/admin/posts');
-      } catch {
-        toast.error('Failed to delete post');
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Failed to delete post'));
       }
     }
   };

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useUpdateCategory, useDeleteCategory } from '@/hooks/useCategories';
 import { useQuery } from '@tanstack/react-query';
-import { categoriesApi } from '@/lib/api';
+import { categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -59,8 +59,8 @@ export default function EditCategoryPage() {
       });
       toast.success('Category updated!');
       router.push('/admin/categories');
-    } catch {
-      toast.error('Failed to update category');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to update category'));
     }
   };
 
@@ -70,8 +70,8 @@ export default function EditCategoryPage() {
         await deleteCategory.mutateAsync(id);
         toast.success('Category deleted');
         router.push('/admin/categories');
-      } catch {
-        toast.error('Failed to delete category');
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Failed to delete category'));
       }
     }
   };

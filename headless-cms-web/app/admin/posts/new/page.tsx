@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreatePost } from '@/hooks/usePosts';
 import { useQuery } from '@tanstack/react-query';
-import { usersApi, categoriesApi } from '@/lib/api';
+import { usersApi, categoriesApi, getApiErrorMessage } from '@/lib/api';
 import { RichEditor } from '@/components/RichEditor';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -48,8 +48,8 @@ export default function NewPostPage() {
       });
       toast.success('Post created!');
       router.push('/admin/posts');
-    } catch {
-      toast.error('Failed to create post');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create post'));
     }
   };
 

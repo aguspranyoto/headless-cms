@@ -7,6 +7,29 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError(error)) {
+    const message = error.response?.data?.message;
+    if (Array.isArray(message)) {
+      const joined = message
+        .filter((m): m is string => typeof m === 'string' && m.trim().length > 0)
+        .join(', ');
+      if (joined) return joined;
+    }
+    if (typeof message === 'string' && message.trim()) {
+      return message;
+    }
+    const errText = error.response?.data?.error;
+    if (typeof errText === 'string' && errText.trim()) {
+      return errText;
+    }
+  }
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+  return fallback;
+}
+
 api.interceptors.request.use((config) => {
   const token = Cookies.get('auth_token');
   if (token) {

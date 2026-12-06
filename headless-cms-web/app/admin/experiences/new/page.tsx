@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCreateExperience } from '@/hooks/useExperiences';
 import { useQuery } from '@tanstack/react-query';
-import { usersApi } from '@/lib/api';
+import { usersApi, getApiErrorMessage } from '@/lib/api';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -43,8 +43,8 @@ export default function NewExperiencePage() {
       });
       toast.success('Experience created!');
       router.push('/admin/experiences');
-    } catch {
-      toast.error('Failed to create Experience');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to create Experience'));
     }
   };
 
