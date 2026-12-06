@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { projectsApi } from '@/lib/api';
+import { projectsApi, categoriesApi } from '@/lib/api';
 import { DataTable } from '@/components/DataTable';
 import { Button } from '@/components/ui/button';
 import { ColumnDef } from '@tanstack/react-table';
@@ -20,6 +20,19 @@ export function ProjectsClient({
   const [page, setPage] = useState(initialPage);
   const pageSize = 10;
   const isDemo = useIsDemo();
+
+  const { data: categoriesData } = useQuery({
+    queryKey: ['categories', 'all'],
+    queryFn: () => categoriesApi.list({ limit: 100 }),
+  });
+
+  const categoryMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const cat of categoriesData?.data ?? []) {
+      map.set(cat.id, cat.name);
+    }
+    return map;
+  }, [categoriesData]);
 
   const columns = useMemo<ColumnDef<Project>[]>(() => [
     {
@@ -40,6 +53,21 @@ export function ProjectsClient({
       cell: (info) => (
         <span className="font-medium">{info.getValue() as string}</span>
       ),
+    },
+    {
+      accessorKey: 'categoryId',
+      header: 'Category',
+      cell: (info) => {
+        const categoryId = info.getValue() as string | null;
+        const name = categoryId ? categoryMap.get(categoryId) : undefined;
+        return name ? (
+          <span className="text-xs bg-muted text-foreground px-2 py-0.5 rounded border">
+            {name}
+          </span>
+        ) : (
+          <span className="text-xs text-muted-foreground">—</span>
+        );
+      },
     },
     {
       accessorKey: 'published',
@@ -75,7 +103,7 @@ export function ProjectsClient({
         </div>
       ),
     },
-  ], [isDemo]);
+  ], [isDemo, categoryMap]);
 
   const { data, isLoading } = useQuery({
     queryKey: ['projects', page, pageSize],
